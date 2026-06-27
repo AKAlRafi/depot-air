@@ -1,0 +1,385 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>qx</title>
+
+    <style>
+        body{
+            margin:0;
+            font-family:Arial, sans-serif;
+            background:#f3f6fa;
+            color:#212529;
+        }
+
+        .wrap{
+            max-width:1100px;
+            margin:0 auto;
+            padding:32px;
+        }
+
+        .header{
+            padding:24px;
+            background:#212529;
+            color:white;
+            border-radius:12px;
+            margin-bottom:20px;
+        }
+
+        h1,h2,h3{
+            margin:0;
+        }
+
+        .tanggal{
+            margin-top:8px;
+            color:#dee2e6;
+        }
+
+        .totals{
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:14px;
+            margin-bottom:20px;
+        }
+
+        .total-card,.section,.rekap-card{
+            background:white;
+            border:1px solid #dee2e6;
+            border-radius:12px;
+            padding:16px;
+        }
+
+        .total-card strong{
+            display:block;
+            font-size:24px;
+            margin-top:8px;
+        }
+
+        .section{
+            margin-bottom:20px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:12px;
+            background:white;
+        }
+
+        th,td{
+            border:1px solid #dee2e6;
+            padding:9px;
+            text-align:center;
+        }
+
+        th{
+            background:#212529;
+            color:white;
+        }
+
+        .jenis-mineral td,.rekap-card.jenis-mineral{
+            background:#cfe8ff;
+        }
+
+        .jenis-hexagonal td,.rekap-card.jenis-hexagonal{
+            background:#fff3b0;
+        }
+
+        .jenis-alkaline td,.rekap-card.jenis-alkaline{
+            background:#ffd8a8;
+        }
+
+        .rekap-grid{
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:12px;
+            margin-top:12px;
+        }
+
+        .rekap-card{
+            min-height:120px;
+        }
+
+        .rekap-title{
+            font-size:20px;
+            font-weight:bold;
+        }
+
+        .rekap-row{
+            display:flex;
+            justify-content:space-between;
+            margin-top:8px;
+            padding-top:8px;
+            border-top:1px solid rgba(0,0,0,.15);
+        }
+
+        .Sales-head{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:10px 12px;
+            background:#f8f9fa;
+            border:1px solid #dee2e6;
+            border-radius:10px;
+            margin-top:16px;
+        }
+
+        @media print{
+            body{
+                background:white;
+            }
+
+            .wrap{
+                padding:0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+    <div class="header">
+        <h1>qx</h1>
+        <div class="tanggal">Disimpan pada 27-06-2026 12:30</div>
+    </div>
+
+    <div class="totals">
+
+        <div class="total-card">
+            Total Penghasilan
+            <strong>Rp 65.000</strong>
+        </div>
+
+        <div class="total-card">
+            Penghasilan Toko
+            <strong>Rp 0</strong>
+        </div>
+
+        <div class="total-card">
+            Penghasilan Sales
+            <strong>Rp 65.000</strong>
+        </div>
+
+    </div>
+
+    <div class="section">
+        <h2>Rincian Penghasilan Toko</h2>
+
+        <div class="rekap-grid">
+
+            
+
+            <div>Belum ada penghasilan toko.</div>
+
+            
+
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Rincian Penghasilan Sales</h2>
+
+        
+
+        <div class="Sales-head">
+            <strong>Didi</strong>
+            <strong>Rp 65.000</strong>
+        </div>
+
+        <div class="rekap-grid">
+
+            
+
+            <div class="rekap-card jenis-hexagonal">
+                <div class="rekap-title">Hexagonal</div>
+                <div>19 Liter</div>
+                <div class="rekap-row">
+                    <span>Jumlah</span>
+                    <strong>1</strong>
+                </div>
+                <div class="rekap-row">
+                    <span>Penghasilan</span>
+                    <strong>Rp 11.000</strong>
+                </div>
+            </div>
+
+            
+
+            <div class="rekap-card jenis-mineral">
+                <div class="rekap-title">Mineral</div>
+                <div>19 Liter</div>
+                <div class="rekap-row">
+                    <span>Jumlah</span>
+                    <strong>9</strong>
+                </div>
+                <div class="rekap-row">
+                    <span>Penghasilan</span>
+                    <strong>Rp 54.000</strong>
+                </div>
+            </div>
+
+            
+
+        </div>
+
+        
+    </div>
+
+    <div class="section">
+        <h2>Pesanan Toko</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>No Kupon</th>
+                    <th>Jenis Air</th>
+                    <th>Ukuran</th>
+                    <th>Jumlah</th>
+                    <th>Tutup</th>
+                    <th>Segel</th>
+                    <th>Tisu</th>
+                    <th>Harga</th>
+                    <th>Total</th>
+                    <th>Nama</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+                <tr>
+                    <td colspan="10">Belum ada pesanan toko.</td>
+                </tr>
+                
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>Pesanan Sales</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Sales</th>
+                    <th>No Kupon</th>
+                    <th>Jenis Air</th>
+                    <th>Ukuran</th>
+                    <th>Jumlah</th>
+                    <th>Tutup</th>
+                    <th>Segel</th>
+                    <th>Tisu</th>
+                    <th>Harga</th>
+                    <th>Total</th>
+                    <th>Nama</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+                <tr class="jenis-mineral">
+                    <td>Didi</td>
+                    <td>167607</td>
+                    <td>Mineral</td>
+                    <td>19 Liter</td>
+                    <td>2</td>
+                    <td>2</td>
+                    <td>2</td>
+                    <td>2</td>
+                    <td>Rp 6.000</td>
+                    <td>Rp 12.000</td>
+                    <td>Pos TRC</td>
+                </tr>
+                
+                <tr class="jenis-mineral">
+                    <td>Didi</td>
+                    <td>167606</td>
+                    <td>Mineral</td>
+                    <td>19 Liter</td>
+                    <td>3</td>
+                    <td>3</td>
+                    <td>3</td>
+                    <td>3</td>
+                    <td>Rp 6.000</td>
+                    <td>Rp 18.000</td>
+                    <td>Pos Depan</td>
+                </tr>
+                
+                <tr class="jenis-mineral">
+                    <td>Didi</td>
+                    <td>167605</td>
+                    <td>Mineral</td>
+                    <td>19 Liter</td>
+                    <td>1</td>
+                    <td>1</td>
+                    <td>1</td>
+                    <td>1</td>
+                    <td>Rp 6.000</td>
+                    <td>Rp 6.000</td>
+                    <td>Uni Hasbi</td>
+                </tr>
+                
+                <tr class="jenis-mineral">
+                    <td>Didi</td>
+                    <td>167604</td>
+                    <td>Mineral</td>
+                    <td>19 Liter</td>
+                    <td>1</td>
+                    <td>1</td>
+                    <td>1</td>
+                    <td>1</td>
+                    <td>Rp 6.000</td>
+                    <td>Rp 6.000</td>
+                    <td>Lukman</td>
+                </tr>
+                
+                <tr class="jenis-mineral">
+                    <td>Didi</td>
+                    <td>167603</td>
+                    <td>Mineral</td>
+                    <td>19 Liter</td>
+                    <td>1</td>
+                    <td>1</td>
+                    <td>1</td>
+                    <td>1</td>
+                    <td>Rp 6.000</td>
+                    <td>Rp 6.000</td>
+                    <td>Zahira</td>
+                </tr>
+                
+                <tr class="jenis-mineral">
+                    <td>Didi</td>
+                    <td>167602</td>
+                    <td>Mineral</td>
+                    <td>19 Liter</td>
+                    <td>1</td>
+                    <td>1</td>
+                    <td>1</td>
+                    <td>1</td>
+                    <td>Rp 6.000</td>
+                    <td>Rp 6.000</td>
+                    <td>Sukri</td>
+                </tr>
+                
+                <tr class="jenis-hexagonal">
+                    <td>Didi</td>
+                    <td>167601</td>
+                    <td>Hexagonal</td>
+                    <td>19 Liter</td>
+                    <td>1</td>
+                    <td>1</td>
+                    <td>1</td>
+                    <td>1</td>
+                    <td>Rp 11.000</td>
+                    <td>Rp 11.000</td>
+                    <td>Resru</td>
+                </tr>
+                
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

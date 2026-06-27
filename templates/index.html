@@ -1,0 +1,236 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input Pesanan Galon</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container py-5">
+
+    <div class="card shadow-lg">
+
+        <div class="card-header bg-primary text-white">
+
+            <h3>Input Pesanan Galon</h3>
+
+        </div>
+
+        <div class="card-body">
+
+            <form action="/simpan" method="POST">
+
+                <div class="row g-3">
+
+                    <div class="col-md-3">
+
+                        <label class="form-label">
+
+                            Jenis Air
+
+                        </label>
+
+                        <select class="form-select" name="jenis_air">
+
+                            <option>Mineral</option>
+                            <option>Hexagonal</option>
+                            <option>Alkaline</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-3">
+
+                        <label class="form-label">
+
+                            Ukuran
+
+                        </label>
+
+                        <select class="form-select" name="ukuran">
+
+                            <option>19 Liter</option>
+                            <option>5 Liter</option>
+                            <option>10 Liter</option>
+                            <option>15 Liter</option>
+                            <option>Drigen 19 Liter</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-2">
+
+                        <label class="form-label">
+
+                            Jumlah
+
+                        </label>
+
+                        <input
+                            class="form-control"
+                            type="number"
+                            min="1"
+                            value="1"
+                            name="jumlah"
+                            required>
+
+                    </div>
+
+                    <div class="col-md-2">
+
+                        <label class="form-label">
+
+                            Metode
+
+                        </label>
+
+                        <select
+                            class="form-select"
+                            name="metode"
+                            id="metode"
+                            onchange="cekMetode()">
+
+                            <option>Toko</option>
+                            <option>Sales</option>
+
+                        </select>
+
+                    </div>
+
+                    <div
+                        class="col-md-4"
+                        id="divNama"
+                        style="display:none;">
+
+                        <label class="form-label">
+
+                            Nama Pelanggan
+
+                        </label>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            name="nama"
+                            id="nama">
+
+                    </div>
+
+                    <div
+                        class="col-md-4"
+                        id="divSales"
+                        style="display:none;">
+
+                        <label class="form-label">
+
+                            Sales
+
+                        </label>
+
+                        {% if sales %}
+
+                        <select
+                            class="form-select"
+                            name="sales"
+                            id="sales">
+
+                            {% for p in sales %}
+
+                            <option value="{{ p[0] }}">{{ p[0] }}</option>
+
+                            {% endfor %}
+
+                        </select>
+
+                        {% else %}
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            name="sales"
+                            id="sales"
+                            placeholder="Isi nama sales">
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+                <div class="mt-4">
+
+                    <button class="btn btn-success">
+
+                        Simpan Pesanan
+
+                    </button>
+
+                    <a href="/data"
+                       class="btn btn-primary">
+
+                        Lihat Daftar Pesanan
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function cekMetode(){
+
+    let metode=document.getElementById("metode").value;
+
+    let div=document.getElementById("divNama");
+
+    let nama=document.getElementById("nama");
+
+    let divSales=document.getElementById("divSales");
+
+    let sales=document.getElementById("sales");
+
+    if(metode=="Sales"){
+
+        div.style.display="block";
+        divSales.style.display="block";
+
+        nama.required=true;
+        sales.required=true;
+
+    }
+
+    else{
+
+        div.style.display="none";
+        divSales.style.display="none";
+
+        nama.required=false;
+        sales.required=false;
+
+        nama.value="";
+        sales.value="";
+
+    }
+
+}
+
+</script>
+
+</body>
+
+</html>
+

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Arsip Laporan</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="bg-light">
+
+<div class="container py-5">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-dark text-white">
+            <h3>Arsip Laporan Penjualan</h3>
+        </div>
+
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between mb-4">
+
+                <a href="/" class="btn btn-primary">
+                    + Mulai Input Hari Baru
+                </a>
+
+                <a href="/data" class="btn btn-outline-dark">
+                    Kembali ke Data
+                </a>
+
+            </div>
+
+            <div class="list-group">
+
+                {% for file in files %}
+
+                <a
+                    href="/arsip_laporan/{{ file.nama }}"
+                    class="list-group-item list-group-item-action arsip-item"
+                    target="_blank">
+
+                    <div>
+                        <strong>{{ file.nama }}</strong>
+                        <div class="text-muted">
+                            Disimpan: {{ file.waktu.strftime("%d-%m-%Y %H:%M") }}
+                        </div>
+                    </div>
+
+                    <span class="badge text-bg-success">
+                        Buka
+                    </span>
+
+                </a>
+
+                {% else %}
+
+                <div class="rekap-empty">
+                    Belum ada arsip laporan.
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

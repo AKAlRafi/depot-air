@@ -1,0 +1,707 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Daftar Pesanan</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="bg-light">
+
+<div class="container py-5">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-success text-white">
+
+            <h3>Daftar Pesanan Galon</h3>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between mb-3">
+
+                <a href="#inputCepat" class="btn btn-primary">
+                    Input Cepat
+                </a>
+
+                <a
+                    href="/reset_kupon"
+                    class="btn btn-warning"
+                    onclick="return confirm('Yakin ingin mengganti nomor kupon awal hari ini? Semua pesanan hari ini akan dihapus.')">
+
+                    Ganti Nomor Kupon
+
+                </a>
+
+            </div>
+
+            <div class="quick-order-box mb-4" id="inputCepat">
+
+                <div class="quick-order-head">
+
+                    <div>
+                        <h4 class="mb-1">Input Cepat Pesanan</h4>
+                        <div class="text-muted">
+                            Isi data pesanan di sini, lalu tekan Enter untuk simpan.
+                        </div>
+                    </div>
+
+                    <a href="/" class="btn btn-outline-dark btn-sm">
+                        Form Lengkap
+                    </a>
+
+                </div>
+
+                <form action="/simpan" method="POST" class="quick-order-form">
+
+                    <div>
+                        <label class="form-label">Jenis Air</label>
+                        <select
+                            class="form-select"
+                            name="jenis_air"
+                            list="jenisAirList"
+                            required>
+
+                            <option value="Mineral">Mineral</option>
+                            <option value="Hexagonal">Hexagonal</option>
+                            <option value="Alkaline">Alkaline</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="form-label">Ukuran</label>
+                        <select
+                            class="form-select"
+                            name="ukuran"
+                            required>
+
+                            <option>5 Liter</option>
+                            <option>10 Liter</option>
+                            <option>15 Liter</option>
+                            <option selected>19 Liter</option>
+                            <option>Drigen 19 Liter</option>
+
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="form-label">Jumlah</label>
+                        <input
+                            class="form-control"
+                            type="number"
+                            min="1"
+                            value="1"
+                            name="jumlah"
+                            required>
+                    </div>
+
+                    <div>
+                        <label class="form-label">Metode</label>
+                        <select
+                            class="form-select"
+                            name="metode"
+                            id="metodeCepat"
+                            onchange="cekMetodeCepat()">
+
+                            <option>Toko</option>
+                            <option>Sales</option>
+
+                        </select>
+                    </div>
+
+                    <div id="namaCepatBox" style="display:none;">
+                        <label class="form-label">Nama Pelanggan</label>
+                        <input
+                            class="form-control"
+                            type="text"
+                            name="nama"
+                            id="namaCepat">
+                    </div>
+
+                    <div id="salesCepatBox" style="display:none;">
+                        <label class="form-label">Sales</label>
+
+                        {% if sales %}
+
+                        <select
+                            class="form-select"
+                            name="sales"
+                            id="salesCepat">
+
+                            {% for p in sales %}
+
+                            <option value="{{ p[0] }}">{{ p[0] }}</option>
+
+                            {% endfor %}
+
+                        </select>
+
+                        {% else %}
+
+                        <input
+                            class="form-control"
+                            type="text"
+                            name="sales"
+                            id="salesCepat"
+                            placeholder="Nama sales">
+
+                        {% endif %}
+                    </div>
+
+                    <div class="quick-order-action">
+                        <button class="btn btn-success">
+                            Simpan
+                        </button>
+                    </div>
+
+                    <datalist id="jenisAirList">
+                        <option value="Mineral">
+                        <option value="Hexagonal">
+                        <option value="Alkaline">
+                    </datalist>
+
+                </form>
+
+            </div>
+
+            <div class="simpan-laporan-box mb-4">
+
+                <div>
+
+                    <h4 class="mb-1">Simpan Laporan Hari Ini</h4>
+
+                    <div class="text-muted">
+                        Data akan disimpan ke arsip lalu daftar pesanan aktif dikosongkan.
+                    </div>
+
+                </div>
+
+                <form
+                    action="/simpan_laporan"
+                    method="POST"
+                    class="simpan-laporan-form"
+                    onsubmit="return confirm('Simpan laporan dan reset semua data hari ini?')">
+
+                    <input
+                        type="text"
+                        name="nama_laporan"
+                        class="form-control"
+                        placeholder="Nama laporan, contoh: Penjualan Hari Senin"
+                        required>
+
+                    <button class="btn btn-success">
+                        Simpan & Reset
+                    </button>
+
+                    <a href="/arsip" class="btn btn-outline-dark">
+                        Arsip Laporan
+                    </a>
+
+                </form>
+
+            </div>
+
+            <div class="Sales-box mb-4">
+
+                <h4 class="mb-3">Sales Hari Ini</h4>
+
+                {% if Sales %}
+
+                <div class="d-flex flex-wrap align-items-center gap-2">
+
+                    {% for p in Sales %}
+
+                    <span class="badge text-bg-secondary Sales-badge">
+                        {{ p[0][0]|upper }} - {{ p[0] }}
+                    </span>
+
+                    {% endfor %}
+
+                    <a
+                        href="/reset_Sales"
+                        class="btn btn-sm btn-outline-warning"
+                        onclick="return confirm('Yakin ingin mengatur ulang Sales hari ini?')">
+
+                        Atur Ulang
+
+                    </a>
+
+                </div>
+
+                {% else %}
+
+                <form action="/simpan_Sales" method="POST">
+
+                    <div class="row g-3 align-items-end">
+
+                        <div class="col-md-4">
+
+                            <label class="form-label">
+                                Jumlah Sales Hari Ini
+                            </label>
+
+                            <input
+                                type="number"
+                                min="1"
+                                value="1"
+                                class="form-control"
+                                id="jumlahSales"
+                                oninput="buatInputSales()">
+
+                        </div>
+
+                    </div>
+
+                    <div class="row g-3 mt-1" id="inputSales"></div>
+
+                    <button class="btn btn-success mt-3">
+                        Simpan Sales
+                    </button>
+
+                </form>
+
+                {% endif %}
+
+            </div>
+
+            {% macro tabel_pesanan(judul, data_pesanan, tampil_Sales=False) %}
+
+            <h4 class="mt-4 mb-3">{{ judul }}</h4>
+
+            <table class="table table-bordered table-hover table-striped text-center align-middle">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        {% if tampil_Sales %}
+                        <th>Inisial</th>
+                        {% endif %}
+                        <th>No Kupon</th>
+                        <th>Jenis Air</th>
+                        <th>Ukuran</th>
+                        <th>Jumlah</th>
+                        <th>Tutup</th>
+                        <th>Segel</th>
+                        <th>Tisu</th>
+                        <th>Harga</th>
+                        <th>Total</th>
+                        <th>Nama</th>
+                        <th>Aksi</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for p in data_pesanan %}
+
+                    <tr class="jenis-{{ p[3]|lower }}">
+
+                        {% if tampil_Sales %}
+                        <td>
+                            <span class="inisial-Sales">
+                                {% if p[13] and p[13] != "-" %}
+                                    {{ p[13][0]|upper }}
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </span>
+                        </td>
+                        {% endif %}
+
+                        <td>
+
+                            {% if p[1] %}
+                                {% if p[2] and p[2] != p[1] %}
+                                    {{ p[1] }}-{{ p[2] }}
+                                {% else %}
+                                    {{ p[1] }}
+                                {% endif %}
+                            {% else %}
+                                -
+                            {% endif %}
+
+                        </td>
+
+                        <td>{{ p[3] }}</td>
+
+                        <td>{{ p[4] }}</td>
+
+                        <td>{{ p[5] }}</td>
+
+                        <td>{{ p[6] }}</td>
+
+                        <td>{{ p[7] }}</td>
+
+                        <td>{{ p[8] }}</td>
+
+                        <td>
+
+                            Rp {{ "{:,}".format(p[9]).replace(",", ".") }}
+
+                        </td>
+
+                        <td>
+
+                            <strong>
+
+                                Rp {{ "{:,}".format(p[10]).replace(",", ".") }}
+
+                            </strong>
+
+                        </td>
+
+                        <td>{{ p[11] }}</td>
+
+                        <td>
+
+                            <a
+                                href="/hapus/{{ p[0] }}"
+                                class="btn btn-danger btn-sm"
+                                onclick="return confirm('Yakin ingin menghapus pesanan ini?')">
+
+                                Hapus
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+
+                        <td colspan="{% if tampil_Sales %}12{% else %}11{% endif %}" class="text-muted">
+                            Belum ada pesanan.
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% endmacro %}
+
+            {{ tabel_pesanan("Pesanan Toko", data_toko) }}
+
+            {{ tabel_pesanan("Pesanan Sales", data_Sales, True) }}
+
+            <hr>
+
+            <div class="row">
+
+                <div class="col-md-4">
+
+                    <div class="card bg-success text-white mb-3">
+
+                        <div class="card-body text-center">
+
+                            <h5>Total Penghasilan</h5>
+
+                            <h3>
+
+                                Rp {{ "{:,}".format(total_semua).replace(",", ".") }}
+
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="card bg-primary text-white mb-3">
+
+                        <div class="card-body text-center">
+
+                            <h5>Penghasilan Toko</h5>
+
+                            <h3>
+
+                                Rp {{ "{:,}".format(total_toko).replace(",", ".") }}
+
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="card bg-warning mb-3">
+
+                        <div class="card-body text-center">
+
+                            <h5>Penghasilan Sales</h5>
+
+                            <h3>
+
+                                Rp {{ "{:,}".format(total_Sales).replace(",", ".") }}
+
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="rekap-section mt-4">
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+
+                    <h4 class="mb-0">Rincian Penghasilan Toko</h4>
+
+                    <span class="rekap-total">
+                        Rp {{ "{:,}".format(total_toko).replace(",", ".") }}
+                    </span>
+
+                </div>
+
+                <div class="row g-3">
+
+                    {% for r in rekap_toko_group %}
+
+                    <div class="col-md-4">
+
+                        <div class="rekap-card jenis-{{ r['jenis_air']|lower }}">
+
+                            <div class="rekap-label">Toko</div>
+
+                            <div class="rekap-title">{{ r['jenis_air'] }}</div>
+
+                            <div class="rekap-size">Total {{ r['jumlah'] }} item</div>
+
+                            <div class="rekap-row">
+
+                                <span>Total Penghasilan</span>
+
+                                <strong>Rp {{ "{:,}".format(r['total']).replace(",", ".") }}</strong>
+
+                            </div>
+
+                            {% for item in r['items'] %}
+
+                            <div class="rekap-row">
+
+                                <span>{{ item['ukuran'] }} x {{ item['jumlah'] }}</span>
+
+                                <strong>Rp {{ "{:,}".format(item['total']).replace(",", ".") }}</strong>
+
+                            </div>
+
+                            {% endfor %}
+
+                        </div>
+
+                    </div>
+
+                    {% else %}
+
+                    <div class="col-12">
+
+                        <div class="rekap-empty">
+                            Belum ada penghasilan toko.
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+            <div class="rekap-section mt-4">
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+
+                    <h4 class="mb-0">Rincian Penghasilan Sales</h4>
+
+                    <span class="rekap-total">
+                        Rp {{ "{:,}".format(total_Sales).replace(",", ".") }}
+                    </span>
+
+                </div>
+
+                <div class="row g-3">
+
+                    {% for grup in rekap_Sales_group %}
+
+                    <div class="col-12">
+
+                        <div class="rekap-Sales">
+
+                            <span class="inisial-Sales">
+                                {% if grup['nama'] and grup['nama'] != "-" %}
+                                    {{ grup['nama'][0]|upper }}
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </span>
+
+                            <strong>{{ grup['nama'] }}</strong>
+
+                            <span class="ms-auto rekap-subtotal">
+                                Rp {{ "{:,}".format(grup['total']).replace(",", ".") }}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    {% for r in grup['items'] %}
+
+                    <div class="col-md-4">
+
+                        <div class="rekap-card jenis-{{ r['jenis_air']|lower }}">
+
+                            <div class="rekap-label">Sales</div>
+
+                            <div class="rekap-title">{{ r['jenis_air'] }}</div>
+
+                            <div class="rekap-size">Total {{ r['jumlah'] }} item</div>
+
+                            <div class="rekap-row">
+
+                                <span>Total Penghasilan</span>
+
+                                <strong>Rp {{ "{:,}".format(r['total']).replace(",", ".") }}</strong>
+
+                            </div>
+
+                            {% for item in r['ukuran'] %}
+
+                            <div class="rekap-row">
+
+                                <span>{{ item['nama'] }} x {{ item['jumlah'] }}</span>
+
+                                <strong>Rp {{ "{:,}".format(item['total']).replace(",", ".") }}</strong>
+
+                            </div>
+
+                            {% endfor %}
+
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                    {% else %}
+
+                    <div class="col-12">
+
+                        <div class="rekap-empty">
+                            Belum ada penghasilan Sales.
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function cekMetodeCepat(){
+
+    let metode=document.getElementById("metodeCepat");
+    let namaBox=document.getElementById("namaCepatBox");
+    let nama=document.getElementById("namaCepat");
+    let salesBox=document.getElementById("salesCepatBox");
+    let sales=document.getElementById("salesCepat");
+
+    if(!metode || !namaBox || !nama || !salesBox || !sales){
+        return;
+    }
+
+    if(metode.value=="Sales"){
+
+        namaBox.style.display="block";
+        salesBox.style.display="block";
+        nama.required=true;
+        sales.required=true;
+
+    }
+
+    else{
+
+        namaBox.style.display="none";
+        salesBox.style.display="none";
+        nama.required=false;
+        sales.required=false;
+        nama.value="";
+
+    }
+
+}
+
+function buatInputSales(){
+
+    let jumlah=document.getElementById("jumlahSales");
+    let tempat=document.getElementById("inputSales");
+
+    if(!jumlah || !tempat){
+        return;
+    }
+
+    let total=parseInt(jumlah.value || "1");
+
+    if(total < 1){
+        total = 1;
+    }
+
+    tempat.innerHTML="";
+
+    for(let i=1; i<=total; i++){
+
+        let kolom=document.createElement("div");
+        kolom.className="col-md-4";
+
+        kolom.innerHTML=`
+            <label class="form-label">Nama Sales ${i}</label>
+            <input
+                type="text"
+                name="nama_Sales"
+                class="form-control"
+                required>
+        `;
+
+        tempat.appendChild(kolom);
+
+    }
+
+}
+
+buatInputSales();
+cekMetodeCepat();
+
+</script>
+
+</body>
+</html>

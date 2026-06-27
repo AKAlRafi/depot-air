@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Setup Kupon</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+
+<div class="row justify-content-center">
+
+<div class="col-md-5">
+
+<div class="card shadow">
+
+<div class="card-header bg-primary text-white">
+
+<h3>Nomor Kupon Awal Hari Ini</h3>
+
+</div>
+
+<div class="card-body">
+
+<form action="/simpan_setup" method="POST">
+
+<label class="form-label">
+
+Masukkan nomor kupon pertama hari ini
+
+</label>
+
+<input
+type="number"
+name="nomor"
+class="form-control"
+required>
+
+<br>
+
+<button class="btn btn-success w-100">
+
+Mulai
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

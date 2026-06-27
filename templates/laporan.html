@@ -1,0 +1,353 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{{ nama_laporan }}</title>
+
+    <style>
+        body{
+            margin:0;
+            font-family:Arial, sans-serif;
+            background:#f3f6fa;
+            color:#212529;
+        }
+
+        .wrap{
+            max-width:1100px;
+            margin:0 auto;
+            padding:32px;
+        }
+
+        .header{
+            padding:24px;
+            background:#212529;
+            color:white;
+            border-radius:12px;
+            margin-bottom:20px;
+        }
+
+        h1,h2,h3{
+            margin:0;
+        }
+
+        .tanggal{
+            margin-top:8px;
+            color:#dee2e6;
+        }
+
+        .totals{
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:14px;
+            margin-bottom:20px;
+        }
+
+        .total-card,.section,.rekap-card{
+            background:white;
+            border:1px solid #dee2e6;
+            border-radius:12px;
+            padding:16px;
+        }
+
+        .total-card strong{
+            display:block;
+            font-size:24px;
+            margin-top:8px;
+        }
+
+        .section{
+            margin-bottom:20px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:12px;
+            background:white;
+        }
+
+        th,td{
+            border:1px solid #dee2e6;
+            padding:9px;
+            text-align:center;
+        }
+
+        th{
+            background:#212529;
+            color:white;
+        }
+
+        .jenis-mineral td,.rekap-card.jenis-mineral{
+            background:#cfe8ff;
+        }
+
+        .jenis-hexagonal td,.rekap-card.jenis-hexagonal{
+            background:#fff3b0;
+        }
+
+        .jenis-alkaline td,.rekap-card.jenis-alkaline{
+            background:#ffd8a8;
+        }
+
+        .rekap-grid{
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:12px;
+            margin-top:12px;
+        }
+
+        .rekap-card{
+            min-height:120px;
+        }
+
+        .rekap-title{
+            font-size:20px;
+            font-weight:bold;
+        }
+
+        .rekap-row{
+            display:flex;
+            justify-content:space-between;
+            margin-top:8px;
+            padding-top:8px;
+            border-top:1px solid rgba(0,0,0,.15);
+        }
+
+        .Sales-head{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:10px 12px;
+            background:#f8f9fa;
+            border:1px solid #dee2e6;
+            border-radius:10px;
+            margin-top:16px;
+        }
+
+        @media print{
+            body{
+                background:white;
+            }
+
+            .wrap{
+                padding:0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+    <div class="header">
+        <h1>{{ nama_laporan }}</h1>
+        <div class="tanggal">Disimpan pada {{ tanggal }}</div>
+    </div>
+
+    <div class="totals">
+
+        <div class="total-card">
+            Total Penghasilan
+            <strong>Rp {{ "{:,}".format(total_semua).replace(",", ".") }}</strong>
+        </div>
+
+        <div class="total-card">
+            Penghasilan Toko
+            <strong>Rp {{ "{:,}".format(total_toko).replace(",", ".") }}</strong>
+        </div>
+
+        <div class="total-card">
+            Penghasilan Sales
+            <strong>Rp {{ "{:,}".format(total_Sales).replace(",", ".") }}</strong>
+        </div>
+
+    </div>
+
+    <div class="section">
+        <h2>Rincian Penghasilan Toko</h2>
+
+        <div class="rekap-grid">
+
+            {% for r in rekap_toko_group %}
+
+            <div class="rekap-card jenis-{{ r['jenis_air']|lower }}">
+                <div class="rekap-title">{{ r['jenis_air'] }}</div>
+                <div>Total {{ r['jumlah'] }} item</div>
+                <div class="rekap-row">
+                    <span>Total Penghasilan</span>
+                    <strong>Rp {{ "{:,}".format(r['total']).replace(",", ".") }}</strong>
+                </div>
+
+                {% for item in r['items'] %}
+
+                <div class="rekap-row">
+                    <span>{{ item['ukuran'] }} x {{ item['jumlah'] }}</span>
+                    <strong>Rp {{ "{:,}".format(item['total']).replace(",", ".") }}</strong>
+                </div>
+
+                {% endfor %}
+            </div>
+
+            {% else %}
+
+            <div>Belum ada penghasilan toko.</div>
+
+            {% endfor %}
+
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Rincian Penghasilan Sales</h2>
+
+        {% for grup in rekap_Sales_group %}
+
+        <div class="Sales-head">
+            <strong>{{ grup['nama'] }}</strong>
+            <strong>Rp {{ "{:,}".format(grup['total']).replace(",", ".") }}</strong>
+        </div>
+
+        <div class="rekap-grid">
+
+            {% for r in grup['items'] %}
+
+            <div class="rekap-card jenis-{{ r['jenis_air']|lower }}">
+                <div class="rekap-title">{{ r['jenis_air'] }}</div>
+                <div>Total {{ r['jumlah'] }} item</div>
+                <div class="rekap-row">
+                    <span>Total Penghasilan</span>
+                    <strong>Rp {{ "{:,}".format(r['total']).replace(",", ".") }}</strong>
+                </div>
+
+                {% for item in r['ukuran'] %}
+
+                <div class="rekap-row">
+                    <span>{{ item['nama'] }} x {{ item['jumlah'] }}</span>
+                    <strong>Rp {{ "{:,}".format(item['total']).replace(",", ".") }}</strong>
+                </div>
+
+                {% endfor %}
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <div>Belum ada penghasilan Sales.</div>
+
+        {% endfor %}
+    </div>
+
+    <div class="section">
+        <h2>Pesanan Toko</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>No Kupon</th>
+                    <th>Jenis Air</th>
+                    <th>Ukuran</th>
+                    <th>Jumlah</th>
+                    <th>Tutup</th>
+                    <th>Segel</th>
+                    <th>Tisu</th>
+                    <th>Harga</th>
+                    <th>Total</th>
+                    <th>Nama</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in data_toko %}
+                <tr class="jenis-{{ p[3]|lower }}">
+                    <td>
+                        {% if p[1] %}
+                            {% if p[2] and p[2] != p[1] %}
+                                {{ p[1] }}-{{ p[2] }}
+                            {% else %}
+                                {{ p[1] }}
+                            {% endif %}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                    <td>{{ p[3] }}</td>
+                    <td>{{ p[4] }}</td>
+                    <td>{{ p[5] }}</td>
+                    <td>{{ p[6] }}</td>
+                    <td>{{ p[7] }}</td>
+                    <td>{{ p[8] }}</td>
+                    <td>Rp {{ "{:,}".format(p[9]).replace(",", ".") }}</td>
+                    <td>Rp {{ "{:,}".format(p[10]).replace(",", ".") }}</td>
+                    <td>{{ p[11] }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="10">Belum ada pesanan toko.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>Pesanan Sales</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Sales</th>
+                    <th>No Kupon</th>
+                    <th>Jenis Air</th>
+                    <th>Ukuran</th>
+                    <th>Jumlah</th>
+                    <th>Tutup</th>
+                    <th>Segel</th>
+                    <th>Tisu</th>
+                    <th>Harga</th>
+                    <th>Total</th>
+                    <th>Nama</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in data_Sales %}
+                <tr class="jenis-{{ p[3]|lower }}">
+                    <td>{{ p[13] }}</td>
+                    <td>
+                        {% if p[1] %}
+                            {% if p[2] and p[2] != p[1] %}
+                                {{ p[1] }}-{{ p[2] }}
+                            {% else %}
+                                {{ p[1] }}
+                            {% endif %}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                    <td>{{ p[3] }}</td>
+                    <td>{{ p[4] }}</td>
+                    <td>{{ p[5] }}</td>
+                    <td>{{ p[6] }}</td>
+                    <td>{{ p[7] }}</td>
+                    <td>{{ p[8] }}</td>
+                    <td>Rp {{ "{:,}".format(p[9]).replace(",", ".") }}</td>
+                    <td>Rp {{ "{:,}".format(p[10]).replace(",", ".") }}</td>
+                    <td>{{ p[11] }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="11">Belum ada pesanan Sales.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>
+
